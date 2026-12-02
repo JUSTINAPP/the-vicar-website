@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Palette: warm heritage neutrals (after The Dry Dock), with The Vicar's
+     own gold as the accent and Rosa's red for the Rosa's sections. */
+  --color-paper: #faf6ee;
+  --color-cream: #f3eada;
+  --color-sand: #e6d9c2;
+  --color-espresso: #231a11;
+  --color-umber: #3b2d1d;
+  --color-olive: #3a4230;
+  --color-rosa: #7a2b24;
+  --color-gold: #dcaa53;
+  --color-gold-soft: #ecd3a3;
+  --color-ink: #231a11;
+  --color-ink-soft: #6d6050;
+
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-archivo);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Component classes live in the components layer so Tailwind utilities
+   (e.g. `fixed`, padding overrides) still win over them. */
+@layer components {
+/* Wide, tracked uppercase display type -- Archivo at its widest. */
+.display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 125%;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+}
+.eyebrow {
+  font-stretch: 125%;
+  font-weight: 500;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.prose-vicar p + p {
+  margin-top: 1em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.95em 1.6em;
+  font-stretch: 125%;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-light {
+  color: var(--color-paper);
+}
+.btn-light:hover {
+  background: var(--color-paper);
+  color: var(--color-espresso);
+  border-color: var(--color-paper);
+}
+.btn-dark {
+  color: var(--color-espresso);
+}
+.btn-dark:hover {
+  background: var(--color-espresso);
+  color: var(--color-paper);
+  border-color: var(--color-espresso);
+}
+.btn-solid {
+  background: var(--color-espresso);
+  color: var(--color-paper);
+  border-color: var(--color-espresso);
+}
+.btn-solid:hover {
+  background: var(--color-umber);
+  border-color: var(--color-umber);
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  border-color: var(--color-gold);
+}
+.btn-gold:hover {
+  background: var(--color-gold-soft);
+  border-color: var(--color-gold-soft);
+}
+.link-arrow {
+  font-stretch: 125%;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  transition: opacity 0.2s;
+}
+.link-arrow:hover {
+  opacity: 0.65;
+}
+
+/* Film-grain texture for the solid colour panels (Dry Dock-style). */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+}
+
+/* Ken Burns zoom for the hero slideshow (from Volpino) */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.animate-kenburns {
+  animation: kenburns 7s ease-out forwards;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-kenburns { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
